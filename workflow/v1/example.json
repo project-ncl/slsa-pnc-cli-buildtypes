@@ -1,0 +1,153 @@
+{
+  "_type" : "https://in-toto.io/Statement/v1",
+  "predicateType" : "https://slsa.dev/provenance/v1",
+  "subject" : [ {
+    "name" : "my-product-9.13.1.CR1-maven-repository.zip",
+    "digest" : {
+      "sha256" : "b98fb396b710fd0b70f4c7898e3702447a860309fc102c6111ee3039d1bf97b7"
+    },
+    "annotations" : {
+      "path" : "file:///path/to/target/product-9.13.1.CR1/my-product-9.13.1.CR1-maven-repository.zip"
+    }
+  } ],
+  "predicate" : {
+    "buildDefinition" : {
+      "buildType" : "https://project-ncl.github.io/slsa-pnc-cli-buildtypes/workflow/v1",
+      "externalParameters" : {
+        "commandLine" : "./bacon.jar pig run -v --clean --skipBranchCheck --skipBuilds --skipSharedContent --skipPncUpdate --releaseStorageUrl file:///path/to/destination/ . -p ./ --profile prod",
+        "prefix" : "my-product-9.13.1.CR1",
+        "fullVersion" : "9.13.1.CR1",
+        "tempBuild" : "false",
+        "targetPath" : "target",
+        "releaseDirName" : "product-9.13.1.CR1",
+        "pigConfiguration" : {
+          "product" : {
+            "name" : "product",
+            "abbreviation" : "prd",
+            "stage" : "GA",
+            "issueTrackerUrl" : "https://issues.com/projects/product"
+          },
+          "version" : "9.13.1",
+          "milestone" : "CR1",
+          "group" : "product 9.13.1 all",
+          "defaultBuildParameters" : {
+            "buildScript" : "mvn -DskipTests clean deploy -B dependency:tree",
+            "environmentName" : "OpenJDK 17.0; RHEL 8; Mvn 3.9.3",
+            "brewPullActive" : false
+          },
+          "builds" : [ {
+            "name" : "io.product-product-parent-9.13.1",
+            "project" : "productio/product",
+            "buildScript" : "mvn -DskipTests clean deploy -B dependency:tree -Denforcer.skip=true",
+            "scmUrl" : "git@gitlab.com:workspace/productio/product.git",
+            "scmRevision" : "9.13.1-product",
+            "environmentName" : "OpenJDK 17.0; RHEL 8; Mvn 3.9.3",
+            "buildPodMemory" : 10.0,
+            "alignmentParameters" : [ "-DstrictPropertyValidation=false" ],
+            "extraRepositories" : [ "https://repo.gradle.org/artifactory/libs-releases/" ],
+            "brewPullActive" : true,
+            "buildType" : "MVN"
+          } ],
+          "outputPrefixes" : {
+            "releaseFile" : "my-product",
+            "releaseDir" : "my-product"
+          },
+          "flow" : {
+            "licensesGeneration" : {
+              "strategy" : "IGNORE"
+            },
+            "repositoryGeneration" : {
+              "strategy" : "BUILD_GROUP",
+              "additionalArtifacts" : [ ],
+              "externalAdditionalArtifacts" : [ ],
+              "externalAdditionalConfigs" : [ ],
+              "excludeArtifacts" : [ ],
+              "sourceBuilds" : [ ],
+              "excludeSourceBuilds" : [ ],
+              "filterArtifacts" : [ ],
+              "includeJavadoc" : false,
+              "includeLicenses" : false,
+              "includeMavenMetadata" : false,
+              "ignored" : [ ],
+              "stages" : [ ],
+              "parameters" : { },
+              "steps" : [ ]
+            },
+            "javadocGeneration" : {
+              "strategy" : "IGNORE",
+              "sourceBuild" : "io.product-product-parent-9.13.1",
+              "sourceArtifact" : ".*javadoc\\.zip",
+              "sourceBuilds" : [ ],
+              "customPmeParameters" : [ ],
+              "alignmentParameters" : [ ]
+            },
+            "sourcesGeneration" : {
+              "strategy" : "GENERATE",
+              "sourceBuild" : null,
+              "sourceArtifact" : null,
+              "whitelistedArtifacts" : [ ],
+              "additionalExternalSources" : [ ],
+              "excludeSourceBuilds" : [ ],
+              "oldBCNaming" : false
+            }
+          },
+          "majorMinor" : "9.13",
+          "micro" : "1",
+          "addons" : {
+            "postBuildScanService" : {
+              "productID" : 180,
+              "serviceUrl" : "http://scan-listener.com",
+              "serviceSecretKey" : "[REDACTED]",
+              "serviceSecretValue" : "[REDACTED]"
+            }
+          },
+          "releaseStorageUrl" : "file:///path/to/destination/",
+          "draft" : false
+        }
+      },
+      "internalParameters" : {
+        "deliverableType" : "MAVEN_REPO_ZIP",
+        "createdBy" : "repo-generation",
+        "createdAt" : "2026-02-03T09:59:04.239938588Z",
+        "releasePath" : "target/product-9.13.1.CR1/",
+        "extrasPath" : "target/product-9.13.1.CR1/extras/"
+      },
+      "resolvedDependencies" : [ {
+        "name" : "bacon",
+        "uri" : "https://github.com/project-ncl/bacon",
+        "annotations" : {
+          "version" : "3.3.2-SNAPSHOT ( SHA: 46f75056 )"
+        }
+      }, {
+        "name" : "build-config.yaml (preprocessed)",
+        "digest" : {
+          "sha256" : "e8ee2385ea92a5bdd11c623b42423255112a272842d5a7c0440d7ac135a0737c"
+        }
+      }, {
+        "name" : "pig-config-dir",
+        "digest" : {
+          "sha512" : "956e0a44d965dc66158cbd67274dce3d625dd7e3b31a8f8f7a9fb746daa9dcf14a0cfeda81275eaede99ea9888625c89b2350d1bcf4dc2de7a29e45ac21d2b0d"
+        }
+      } ]
+    },
+    "runDetails" : {
+      "builder" : {
+        "id" : "urn:uuid:4e0a624e-00b4-49a4-a5bb-4e6e94589b0a",
+        "version" : {
+          "bacon" : "3.3.2-SNAPSHOT ( SHA: 46f75056 )",
+          "hostName" : "p1g7",
+          "os.name" : "Linux",
+          "os.version" : "6.18.7-100.fc42.x86_64",
+          "os.arch" : "amd64",
+          "java.runtimeVersion" : "17.0.12+7",
+          "java.vendor" : "Eclipse Adoptium"
+        }
+      },
+      "metadata" : {
+        "invocationId" : "4e0a624e-00b4-49a4-a5bb-4e6e94589b0a",
+        "startedOn" : "2026-02-03T09:56:02.027122172Z",
+        "finishedOn" : "2026-02-03T10:02:55.979852854Z"
+      }
+    }
+  }
+}
